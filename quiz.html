@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viberance • quiz</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/LOgo ideasssss.png">
+    <style>
+        :root {
+            --primary: #a9d1e9;
+            --secondary: #d15757;
+            --accent: #8B4513;
+            --dark: #2d3748;
+            --light: #f8f9fa;
+            --text: #4a5568;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #2d3748;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(248, 249, 250, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #a9d1e9;
+            text-shadow: 1px 1px 0px rgba(169, 209, 233, 0.3);
+        }
+
+        .logo a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #c9e2f0;
+            color: #2d3748;
+            transform: translateY(-1px);
+        }
+
+        /* Quiz Header */
+        .quiz-header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        .page-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #a9d1e9, #2d3748);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #4a5568;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .quiz-intro {
+            background: rgba(169, 209, 233, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 2px solid rgba(169, 209, 233, 0.2);
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        /* Progress */
+        .quiz-progress {
+            margin-bottom: 2.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(169, 209, 233, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a9d1e9, #4ECDC4);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5));
+        }
+
+        /* Questions */
+        .question-container {
+            background: rgba(201, 226, 240, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(169, 209, 233, 0.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(169, 209, 233, 0.05) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            color: #a9d1e9;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-card {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(169, 209, 233, 0.3);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            background: #c9e2f0;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(169, 209, 233, 0.3);
+            border-color: #a9d1e9;
+        }
+
+        .option-emoji {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .option-text {
+            flex-grow: 1;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Results */
+        .results-container {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(169, 209, 233, 0.1), rgba(201, 226, 240, 0.15));
+            border-radius: 20px;
+            border: 2px solid rgba(169, 209, 233, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .results-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(169, 209, 233, 0.05) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .results-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #a9d1e9, #d15757);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .aesthetic-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2d3748;
+            position: relative;
+            z-index: 1;
+        }
+
+        .aesthetic-emoji {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-description {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #4a5568;
+            position: relative;
+            z-index: 1;
+        }
+
+        .aesthetic-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .aesthetic-tag {
+            background: rgba(169, 209, 233, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .detective-match {
+            background: rgba(209, 87, 87, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem auto;
+            max-width: 600px;
+            border-left: 4px solid #d15757;
+            position: relative;
+            z-index: 1;
+        }
+
+        .detective-match h4 {
+            color: #d15757;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #a9d1e9, #c9e2f0);
+            color: #2d3748;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(169, 209, 233, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(169, 209, 233, 0.4);
+        }
+
+        .secondary-button {
+            background: rgba(169, 209, 233, 0.2);
+            color: #2d3748;
+            border: 2px solid #a9d1e9;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .secondary-button:hover {
+            background: #a9d1e9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(169, 209, 233, 0.3);
+        }
+
+        .share-section {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .share-button {
+            background: white;
+            border: 2px solid #a9d1e9;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .share-button:hover {
+            background: #a9d1e9;
+        }
+
+        /* Hidden Clue */
+        .hidden-clue {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 0.8rem;
+            color: #d15757;
+            opacity: 0;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            border: 1px dashed #d15757;
+            z-index: 50;
+        }
+
+        .hidden-clue.revealed {
+            opacity: 1;
+            animation: pulse 2s infinite;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Doodles */
+        .doodle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.4;
+            z-index: 1;
+        }
+
+        .doodle-1 {
+            top: 15%;
+            left: 10%;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #a9d1e9;
+            border-radius: 50%;
+            animation: spin-slow 20s linear infinite;
+        }
+
+        .doodle-2 {
+            top: 25%;
+            right: 15%;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid #c9e2f0;
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        .doodle-3 {
+            bottom: 30%;
+            left: 8%;
+            width: 30px;
+            height: 30px;
+            background: #d15757;
+            transform: rotate(45deg);
+            animation: wiggle 4s ease-in-out infinite;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(45deg); }
+            25% { transform: rotate(50deg); }
+            75% { transform: rotate(40deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.75rem;
+            }
+
+            .nav-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .question-container {
+                padding: 1.5rem;
+            }
+
+            .results-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .action-buttons .cta-button,
+            .action-buttons .secondary-button {
+                margin: 0.5rem 0;
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="doodle doodle-1"></div>
+    <div class="doodle doodle-2"></div>
+    <div class="doodle doodle-3"></div>
+    
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">Viberance</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">home</a></li>
+                <li><a href="about.html">about</a></li>
+                <li><a href="quiz.html" class="active">quiz</a></li>
+                <li><a href="library.html">library</a></li>
+                <li><a href="case.html">the case</a></li>
+                <li><a href="order.html">order</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="quiz-header">
+            <h1 class="page-title">discover your aesthetic</h1>
+            <p class="page-subtitle">Uncover the mystery of your personal vibe with this mindful quiz</p>
+            <div class="quiz-intro">
+                <p>Answer these 12 questions to reveal your unique aesthetic and which detective from the Kaia case matches your energy. No right or wrong answers—just be you!</p>
+            </div>
+        </div>
+
+        <div class="quiz-container">
+            <!-- Progress Bar -->
+            <div class="quiz-progress">
+                <div class="progress-header">
+                    <span class="progress-text" id="progress-status">Let's begin</span>
+                    <span class="progress-text" id="progress-count">1/12</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 8.33%"></div>
+                </div>
+            </div>
+
+            <!-- Questions will be inserted here by JavaScript -->
+            <div id="questions-container"></div>
+
+            <!-- Results Section -->
+            <div class="results-container" id="results-container">
+                <h2 class="results-title">Mystery Solved!</h2>
+                <div class="aesthetic-emoji" id="result-emoji">✨</div>
+                <h3 class="aesthetic-name" id="result-name">Your Aesthetic</h3>
+                <div class="result-description" id="result-description">
+                    Your aesthetic description will appear here.
+                </div>
+                
+                <div class="aesthetic-tags" id="aesthetic-tags">
+                    <!-- Tags will be inserted here -->
+                </div>
+                
+                <div class="detective-match">
+                    <h4>Detective Profile Match</h4>
+                    <p id="detective-description">Your detective match will appear here.</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <a href="order.html" class="cta-button">create my wallpaper</a>
+                    <button class="secondary-button" id="retake-button">take quiz again</button>
+                </div>
+                
+                <div class="share-section">
+                    <p>Share your results:</p>
+                    <button class="share-button" id="twitter-share">
+                        <span>🐦</span> Twitter
+                    </button>
+                    <button class="share-button" id="instagram-share">
+                        <span>📷</span> Instagram
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden-clue" id="hidden-clue">
+        psst... something's here
+    </div>
+
+    <script>
+        // Quiz questions - 12 mindful, teen-friendly questions
+        const quizQuestions = [
+            {
+                id: 1,
+                text: "When you need to reset your mood, what do you usually do?",
+                options: [
+                    { text: "Put on headphones and get lost in music", emoji: "🎧", value: "emotional" },
+                    { text: "Go for a walk and notice small details around you", emoji: "🚶‍♀️", value: "observant" },
+                    { text: "Write down my thoughts or make lists", emoji: "📝", value: "analytical" },
+                    { text: "Create something with my hands", emoji: "🎨", value: "creative" }
+                ]
+            },
+            {
+                id: 2,
+                text: "What kind of social media content makes you hit save?",
+                options: [
+                    { text: "Aesthetic mood boards and visual storytelling", emoji: "📸", value: "visual" },
+                    { text: "Relatable memes that make me laugh out loud", emoji: "😂", value: "humor" },
+                    { text: "Deep thoughts or perspectives that make me think", emoji: "💭", value: "thoughtful" },
+                    { text: "Creative projects or skills I want to learn", emoji: "✨", value: "inspired" }
+                ]
+            },
+            {
+                id: 3,
+                text: "How would your friends describe your energy?",
+                options: [
+                    { text: "The calm, grounded one who notices everything", emoji: "🌿", value: "grounded" },
+                    { text: "The creative who's always working on something", emoji: "🎭", value: "creative" },
+                    { text: "The emotional support friend who just gets it", emoji: "💖", value: "emotional" },
+                    { text: "The funny one who lightens the mood", emoji: "🤪", value: "humor" }
+                ]
+            },
+            {
+                id: 4,
+                text: "What's your ideal Friday night?",
+                options: [
+                    { text: "Cozy night in with a movie and snacks", emoji: "🍿", value: "cozy" },
+                    { text: "Trying something new or exploring somewhere", emoji: "🌃", value: "adventurous" },
+                    { text: "Deep conversations with close friends", emoji: "💫", value: "deep" },
+                    { text: "Working on a personal project or hobby", emoji: "🔧", value: "productive" }
+                ]
+            },
+            {
+                id: 5,
+                text: "What kind of spaces make you feel most like yourself?",
+                options: [
+                    { text: "Clean, organized spaces with minimal clutter", emoji: "🧹", value: "minimal" },
+                    { text: "Spaces filled with plants and natural light", emoji: "🌱", value: "natural" },
+                    { text: "Cozy nooks with soft textures and warm lighting", emoji: "🛋️", value: "cozy" },
+                    { text: "Creative spaces with art and personal touches", emoji: "🎨", value: "expressive" }
+                ]
+            },
+            {
+                id: 6,
+                text: "When facing a challenge, your first instinct is to:",
+                options: [
+                    { text: "Break it down into smaller, manageable steps", emoji: "📊", value: "analytical" },
+                    { text: "Trust my gut feeling about what to do", emoji: "🔮", value: "intuitive" },
+                    { text: "Talk it through with someone I trust", emoji: "💬", value: "collaborative" },
+                    { text: "Get creative and try an unconventional approach", emoji: "💡", value: "creative" }
+                ]
+            },
+            {
+                id: 7,
+                text: "What describes your relationship with your phone?",
+                options: [
+                    { text: "A tool for connection and staying in touch", emoji: "📱", value: "social" },
+                    { text: "My creative outlet and source of inspiration", emoji: "🌈", value: "creative" },
+                    { text: "A necessary evil I try to limit", emoji: "⏰", value: "mindful" },
+                    { text: "My personal assistant and organizer", emoji: "🗂️", value: "organized" }
+                ]
+            },
+            {
+                id: 8,
+                text: "What kind of conversations feel most meaningful to you?",
+                options: [
+                    { text: "Deep talks about life, dreams, and philosophy", emoji: "🌌", value: "deep" },
+                    { text: "Lighthearted banter and inside jokes", emoji: "😄", value: "playful" },
+                    { text: "Brainstorming creative ideas together", emoji: "🚀", value: "collaborative" },
+                    { text: "Comfortable silences that speak volumes", emoji: "🤫", value: "intuitive" }
+                ]
+            },
+            {
+                id: 9,
+                text: "How do you approach personal style?",
+                options: [
+                    { text: "Comfort first, with pieces that feel like me", emoji: "👚", value: "authentic" },
+                    { text: "Experimenting with different aesthetics", emoji: "👗", value: "expressive" },
+                    { text: "Classic pieces that never go out of style", emoji: "🧥", value: "timeless" },
+                    { text: "Whatever is clean and easy to throw on", emoji: "👖", value: "practical" }
+                ]
+            },
+            {
+                id: 10,
+                text: "What's your relationship with alone time?",
+                options: [
+                    { text: "Essential for recharging my social battery", emoji: "🔋", value: "introverted" },
+                    { text: "My creative space for projects and ideas", emoji: "💫", value: "creative" },
+                    { text: "A chance to reflect and process my thoughts", emoji: "📔", value: "reflective" },
+                    { text: "Something I enjoy but don't need too much of", emoji: "👥", value: "social" }
+                ]
+            },
+            {
+                id: 11,
+                text: "When you think about the future, you feel:",
+                options: [
+                    { text: "Excited about all the possibilities", emoji: "🌟", value: "optimistic" },
+                    { text: "Focused on my specific goals and plans", emoji: "🎯", value: "driven" },
+                    { text: "Curious about how things will unfold", emoji: "🔍", value: "curious" },
+                    { text: "Present in today rather than worrying", emoji: "🌺", value: "present" }
+                ]
+            },
+            {
+                id: 12,
+                text: "What kind of content creator would you be?",
+                options: [
+                    { text: "The aesthetic curator with perfect vibes", emoji: "📸", value: "aesthetic" },
+                    { text: "The funny one who doesn't take things seriously", emoji: "🎭", value: "humor" },
+                    { text: "The deep thinker sharing life insights", emoji: "💭", value: "thoughtful" },
+                    { text: "The creative showing behind-the-scenes", emoji: "🎨", value: "creative" }
+                ]
+            }
+        ];
+
+        // Aesthetic results
+        const aestheticResults = {
+            'mindful_serene': {
+                name: "Mindful & Serene",
+                emoji: "🌊",
+                description: "Your aesthetic is all about peace, presence, and mindfulness. You create spaces that feel like a deep breath - calm, intentional, and gently stimulating. You're drawn to soft textures, natural light, and objects that hold meaning rather than just decoration. Your vibe is the friend who remembers to look at the stars.",
+                tags: ["Calm", "Intentional", "Peaceful", "Present", "Gentle"],
+                detective: "Amrita Patel",
+                detectiveDesc: "Like Amrita, you lead with emotional intelligence and genuine presence. Your ability to create peaceful spaces mirrors her heartfelt approach to the investigation."
+            },
+            'artistic_eclectic': {
+                name: "Artistic & Eclectic",
+                emoji: "🎨",
+                description: "You see the world as your canvas and your aesthetic proves it. Your style is a curated collection of things that spark joy, tell stories, or make you think. You're not afraid to mix patterns, eras, or styles because you trust your intuition. Your spaces feel alive, personal, and endlessly interesting.",
+                tags: ["Creative", "Expressive", "Intuitive", "Curated", "Bold"],
+                detective: "Kaia Johnson", 
+                detectiveDesc: "Like Kaia, you have a creative spirit and aren't afraid to think differently. Your eclectic approach mirrors her investigative curiosity and willingness to see beyond the surface."
+            },
+            'cozy_modern': {
+                name: "Cozy & Modern",
+                emoji: "🛋️",
+                description: "You've mastered the art of making spaces feel both contemporary and deeply comforting. Your aesthetic balances clean lines with personal touches, modern elements with cozy textures. You believe your environment should feel like the best kind of hug - warm, safe, and exactly right. You're the friend who always has the comfiest spot to sit.",
+                tags: ["Warm", "Balanced", "Comforting", "Personal", "Contemporary"],
+                detective: "Theo Martin",
+                detectiveDesc: "Like Theo, you notice what makes people feel comfortable and included. Your talent for creating welcoming spaces mirrors his thoughtful attention to the group's needs."
+            },
+            'urban_minimalist': {
+                name: "Urban & Minimalist",
+                emoji: "🏙️",
+                description: "Your aesthetic is clean, intentional, and sophisticated. You believe in quality over quantity and spaces that serve a purpose. You're drawn to smart design, functional beauty, and pieces that stand the test of time. Your vibe is calm, collected, and always slightly ahead of the curve.",
+                tags: ["Clean", "Intentional", "Sophisticated", "Streamlined", "Modern"],
+                detective: "Rhea Costas",
+                detectiveDesc: "Like Rhea, you have an analytical eye for what works and what doesn't. Your methodical approach to aesthetics mirrors her precise observation skills."
+            },
+            'earthy_bohemian': {
+                name: "Earthy & Bohemian",
+                emoji: "🌿",
+                description: "Your aesthetic is deeply connected to nature, authenticity, and self-expression. You're drawn to organic textures, rich earth tones, and pieces that tell stories. Your spaces feel grounded, warm, and slightly magical - like they've grown rather than been designed. You're the friend who knows the best hiking spots.",
+                tags: ["Grounded", "Authentic", "Organic", "Free-spirited", "Natural"],
+                detective: "Nico Tanaka",
+                detectiveDesc: "Like Nico, you observe quietly but see everything important. Your grounded aesthetic mirrors his ability to notice what others overlook."
+            }
+        };
+
+        // Quiz state
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+
+        // DOM elements
+        const questionsContainer = document.getElementById('questions-container');
+        const resultsContainer = document.getElementById('results-container');
+        const progressFill = document.getElementById('progress-fill');
+        const progressStatus = document.getElementById('progress-status');
+        const progressCount = document.getElementById('progress-count');
+        const retakeButton = document.getElementById('retake-button');
+        const twitterShare = document.getElementById('twitter-share');
+        const instagramShare = document.getElementById('instagram-share');
+        const hiddenClue = document.getElementById('hidden-clue');
+
+        // Initialize the quiz
+        function initQuiz() {
+            displayQuestion(currentQuestionIndex);
+            setupEventListeners();
+        }
+
+        // Display a question
+        function displayQuestion(index) {
+            const question = quizQuestions[index];
+            
+            // Update progress
+            const progressPercent = ((index + 1) / quizQuestions.length) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+            progressCount.textContent = `${index + 1}/${quizQuestions.length}`;
+            
+            // Update status text
+            if (index === 0) {
+                progressStatus.textContent = "Let's begin";
+            } else if (index === quizQuestions.length - 1) {
+                progressStatus.textContent = "Final question";
+            } else {
+                progressStatus.textContent = "In progress";
+            }
+            
+            // Create question HTML
+            const questionHTML = `
+                <div class="question-container" id="question-${question.id}">
+                    <div class="question-number">Question ${question.id}</div>
+                    <h2 class="question-text">${question.text}</h2>
+                    <div class="options-grid">
+                        ${question.options.map(option => `
+                            <div class="option-card" data-value="${option.value}">
+                                <div class="option-emoji">${option.emoji}</div>
+                                <div class="option-text">${option.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            questionsContainer.innerHTML = questionHTML;
+            
+            // Add click events to options
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    selectOption(this, question.id, this.getAttribute('data-value'));
+                });
+            });
+        }
+
+        // Handle option selection
+        function selectOption(optionElement, questionId, value) {
+            // Store the answer
+            userAnswers[questionId - 1] = value;
+            
+            // Visual feedback
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+                card.style.borderColor = 'rgba(169, 209, 233, 0.3)';
+            });
+            
+            optionElement.style.transform = 'translateY(-5px)';
+            optionElement.style.boxShadow = '0 10px 20px rgba(169, 209, 233, 0.3)';
+            optionElement.style.borderColor = '#a9d1e9';
+            
+            // Move to next question or show results
+            setTimeout(() => {
+                if (currentQuestionIndex < quizQuestions.length - 1) {
+                    currentQuestionIndex++;
+                    displayQuestion(currentQuestionIndex);
+                } else {
+                    showResults();
+                }
+            }, 600);
+        }
+
+        // Calculate and display results
+        function showResults() {
+            // Calculate result based on answers
+            const result = calculateResult();
+            const aesthetic = aestheticResults[result];
+            
+            // Update results UI
+            document.getElementById('result-emoji').textContent = aesthetic.emoji;
+            document.getElementById('result-name').textContent = aesthetic.name;
+            document.getElementById('result-description').textContent = aesthetic.description;
+            document.getElementById('detective-description').textContent = aesthetic.detectiveDesc;
+            
+            // Add tags
+            const tagsContainer = document.getElementById('aesthetic-tags');
+            tagsContainer.innerHTML = aesthetic.tags.map(tag => 
+                `<span class="aesthetic-tag">${tag}</span>`
+            ).join('');
+            
+            // Show results
+            questionsContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            resultsContainer.style.animation = 'slideIn 0.5s ease';
+            
+            // Update progress for completion
+            progressStatus.textContent = "Quiz complete!";
+            progressFill.style.width = '100%';
+        }
+
+        // Calculate the result based on answers
+        function calculateResult() {
+            // Simple scoring system
+            const scores = {
+                'mindful_serene': 0,
+                'artistic_eclectic': 0,
+                'cozy_modern': 0,
+                'urban_minimalist': 0,
+                'earthy_bohemian': 0
+            };
+            
+            // Map answers to aesthetics
+            const answerMapping = {
+                'emotional': 'cozy_modern',
+                'observant': 'earthy_bohemian',
+                'analytical': 'urban_minimalist',
+                'creative': 'artistic_eclectic',
+                'visual': 'artistic_eclectic',
+                'humor': 'cozy_modern',
+                'thoughtful': 'mindful_serene',
+                'inspired': 'artistic_eclectic',
+                'grounded': 'earthy_bohemian',
+                'cozy': 'cozy_modern',
+                'adventurous': 'artistic_eclectic',
+                'deep': 'mindful_serene',
+                'productive': 'urban_minimalist',
+                'minimal': 'urban_minimalist',
+                'natural': 'earthy_bohemian',
+                'expressive': 'artistic_eclectic',
+                'intuitive': 'mindful_serene',
+                'collaborative': 'cozy_modern',
+                'social': 'cozy_modern',
+                'organized': 'urban_minimalist',
+                'playful': 'artistic_eclectic',
+                'authentic': 'earthy_bohemian',
+                'timeless': 'urban_minimalist',
+                'practical': 'urban_minimalist',
+                'introverted': 'mindful_serene',
+                'reflective': 'mindful_serene',
+                'optimistic': 'artistic_eclectic',
+                'driven': 'urban_minimalist',
+                'curious': 'artistic_eclectic',
+                'present': 'mindful_serene',
+                'aesthetic': 'artistic_eclectic'
+            };
+            
+            // Count scores
+            userAnswers.forEach(answer => {
+                if (answerMapping[answer]) {
+                    scores[answerMapping[answer]]++;
+                }
+            });
+            
+            // Find highest score
+            let maxScore = 0;
+            let resultAesthetic = 'mindful_serene';
+            
+            for (const [aesthetic, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    resultAesthetic = aesthetic;
+                }
+            }
+            
+            return resultAesthetic;
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Retake quiz button
+            retakeButton.addEventListener('click', function() {
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                questionsContainer.style.display = 'block';
+                resultsContainer.style.display = 'none';
+                displayQuestion(currentQuestionIndex);
+            });
+            
+            // Share buttons
+            twitterShare.addEventListener('click', function() {
+                const resultName = document.getElementById('result-name').textContent;
+                const shareText = `I just discovered my aesthetic is "${resultName}" with Viberance! Find yours: ${window.location.href}`;
+                const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+                window.open(twitterUrl, '_blank', 'width=600,height=400');
+            });
+            
+            instagramShare.addEventListener('click', function() {
+                const resultName = document.getElementById('result-name').textContent;
+                const shareText = `My Viberance aesthetic: ${resultName}. Find yours at ${window.location.href}`;
+                alert(`Copy this to share on Instagram:\n\n${shareText}`);
+            });
+            
+            // Hidden clue
+            let interactions = 0;
+            
+            function revealClue() {
+                interactions++;
+                if (interactions > 20 && hiddenClue) {
+                    hiddenClue.classList.add('revealed');
+                }
+            }
+            
+            document.addEventListener('mousemove', revealClue);
+            document.addEventListener('click', revealClue);
+            
+            hiddenClue.addEventListener('click', function() {
+                const clueMessages = [
+                    "psst... the red books in the library have secret clues! 🔍",
+                    "my favorite color is midnight blue",
+                    "my secret petname is ari",
+                    "tbh if y'all don't love this quiz, i'm gonna lose a brain cell",
+                    "did u know, ur aesthetic is amazing? 🌟",
+                    "fun fact: i'm a duck in disguise 🦆",
+                    "i think konami code is a cool easter egg ",
+                    "lowk whenever i watch a detective show, i wanna solve the mystery before the end",
+                    "i once tried to learn morse code just for fun",
+                    "i believe everyone has a bit of detective in them 🕵️‍♂️",
+                    "sometimes i imagine what it would be like to live in a mystery novel",
+                    "i'm actually a one piece fan... shh don't tell anyone",
+                    "i think the key to a good mystery is the little details",
+                    "i'm secretly hoping someone finds all the easter eggs here",
+                    "i think everyone should try solving a mystery at least once in their life",
+                    "aesthetics are goated",
+                    "if you read this, you're awesome! 🌟"
+                ];
+                
+                const randomMessage = clueMessages[Math.floor(Math.random() * clueMessages.length)];
+                hiddenClue.textContent = randomMessage;
+            });
+        }
+
+        // Initialize the quiz when the page loads
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>

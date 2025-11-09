@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viberance • about</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/LOgo ideasssss.png">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <style>
+    /* Enhanced about page styles */
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-size: 1.1rem;
+    }
+
+    .question-container {
+            background: rgba(201, 226, 240, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(169, 209, 233, 0.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(169, 209, 233, 0.05) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+    
+    .about-intro {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .profile-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 20px;
+      margin: 2rem auto;
+      max-width: 500px;
+      text-align: center;
+      border: 2px solid rgba(169, 209, 233, 0.3);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(169, 209, 233, 0.1) 0%, transparent 70%);
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #a9d1e9, #c9e2f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #2d3748;
+      position: relative;
+      z-index: 1;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 15px rgba(169, 209, 233, 0.3);
+    }
+    
+    .profile-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .profile-card p {
+      color: #4a5568;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .about-text {
+      background: rgba(169, 209, 233, 0.1);
+      padding: 1.5rem;
+      border-radius: 15px;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #a9d1e9;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    
+    .about-text:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .about-text:nth-child(even) {
+      background: rgba(201, 226, 240, 0.15);
+      border-left-color: #c9e2f0;
+    }
+    
+    .mystery-section {
+      background: rgba(209, 87, 87, 0.1);
+      padding: 2rem;
+      border-radius: 20px;
+      margin: 2rem 0;
+      border: 2px dashed #d15757;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+    
+    .mystery-section::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 5px 10px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      border: 2px dashed #d15757;
+      z-index: 1;
+    }
+    
+    .mystery-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(209, 87, 87, 0.05), rgba(169, 209, 233, 0.05));
+      z-index: 0;
+    }
+    
+    .mystery-section > * {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .fun-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .fun-fact {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      border: 2px solid rgba(169, 209, 233, 0.3);
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .fun-fact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #a9d1e9, #d15757);
+    }
+    
+    .fun-fact:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .fact-emoji {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
+    .about-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .random-thought {
+      background: #fce8ec;
+      padding: 1rem;
+      border-radius: 15px;
+      margin: 1rem 0;
+      border-left: 4px solid #ffa7ba;
+      font-style: italic;
+      position: relative;
+    }
+    
+    .random-thought::before {
+      content: '';
+      font-size: 3rem;
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      opacity: 0.3;
+      font-family: serif;
+    }
+    
+    .random-thought::after {
+      content: '';
+      font-size: 3rem;
+      position: absolute;
+      bottom: -20px;
+      right: 10px;
+      opacity: 0.3;
+      font-family: serif;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .stat-item {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      border: 2px solid rgba(169, 209, 233, 0.3);
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #d15757;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: #4a5568;
+    }
+    
+    @media (max-width: 768px) {
+      .fun-facts {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .about-actions .cta-button {
+        margin: 0.5rem 0;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .timeline::before {
+        left: 20px;
+      }
+      
+      .timeline-date {
+        width: 50px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="doodle doodle-1"></div>
+  <div class="doodle doodle-2"></div>
+  <div class="doodle doodle-3"></div>
+  <div class="container">
+    <nav>
+      <div class="logo" id="site-title">
+        <a href="index.html">Viberance</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">home</a></li>
+        <li><a href="about.html" class="nav-link active">about</a></li>
+        <li><a href="quiz.html" class="nav-link">quiz</a></li>
+        <li><a href="library.html" class="nav-link">library</a></li>
+        <li><a href="case.html" class="nav-link">the case</a></li>
+        <li><a href="order.html" class="nav-link">order</a></li>
+        <li><a href="contact.html" class="nav-link">contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="page-content">
+      <h2 class="page-title" id="about-title">the story behind viberance</h2>
+      
+      <div class="about-intro">
+        <div class="profile-card">
+          <div class="profile-pic">
+            <img src="assets/images/pfp.png" alt="Arya's Profile Picture" style="width: 100%; height: 100%; border-radius: 50%;">
+          </div>
+          <h3>hey, i'm arya!</h3>
+          <p>13 • wallpaper designer • amateur detective</p>
+        </div>
+      </div>
+      
+      <div class="quiz-container">
+      <div class="about-text">
+          <p>so basically, i got super tired of seeing the same boring wallpapers everywhere. like, why does everyone have the same sunset or mountain pic? where's the personality?</p>
+        </div>
+        
+        <div class="about-text">
+          <p>i started viberance because i believe your phone/laptop should actually reflect who YOU are. not some stock photo that a million other people have.</p>
+        </div>
+        
+        <div class="about-text">
+          <p>every wallpaper i create is custom-made. i spend time getting to know your style, your mood, what makes you feel inspired. then i design something that's completely yours.</p>
+        </div>
+        
+        <div class="random-thought">
+          <p>lowkey i think everyone's phone background says something about them, and i'm here to make sure yours says the right thing ✨</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Wallpapers Created</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Mystery Characters</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">520</div>
+            <div class="stat-label">Library Books</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Braincells</div>
+          </div>
+        </div>
+        <div class="fun-facts">
+          <div class="fun-fact">
+            <span class="fact-emoji">💗</span>
+            <p>i rlly wanna like expand this site more n more with updates, like prob create a discord server for this after like... 260 ppl send me '🦆' on discord</p>
+          </div>
+          
+          <div class="fun-fact">
+            <span class="fact-emoji">💗</span>
+            <p>in my terminology, being called a <strong>potato or duck</strong> js means i consider u cool or a vibe enough to label u as that.</p>
+          </div>
+
+          <div class="fun-fact">
+            <span class="fact-emoji">💗</span>
+            <p>i made nico good-looking ON PURPOSE... he's based off <i>nagi, from blue lock</i>. YESSSS, I'M A BLUE LOCK FAN>>... No, I don't play or watch football, but i do play basketball :)</p>
+          </div>
+          
+          <div class="fun-fact">
+            <span class="fact-emoji">💗</span>
+            <p>... i wannna mention smth.. i'm also a katseye fan🤫 SHUSHHH... dont tell anyone (not like this a public site which more than 8 billion ppl can easily access..)</p>
+          </div>
+        </div>
+        
+        <div class="mystery-section">
+          <p>but there's something else... while creating wallpapers, i stumbled upon a mystery. WHERE DID MY ??, ooo... found it like under my chair. so... i thought let's make my website a bit more fun becuz i rlly like the "Welcome Home" renovation project site, so... I make my own~</p>
+          <p><em>want to help solve the case? check out "the case" section. there are clues hidden everywhere 👀</em></p>
+          
+          <div class="about-actions">
+            <a href="case.html" class="cta-button secondary">start ur investigation</a>
+            <a href="quiz.html" class="cta-button">find ur aesthetic</a>
+            <a href="order.html" class="cta-button">get urself wallpaper</a>
+          </div>
+        </div>
+        
+        <div class="random-thought">
+          <p>if u read this far, ur again a duck... wut did u like want a participation certificate? go order urself a wallpaper, idk</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="hidden-clue" id="hidden-clue">
+    psst... something's here
+  </div>
+  <script src="scripts/script.js"></script>
+</body>
+</html>

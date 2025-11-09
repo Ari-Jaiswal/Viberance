@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viberance • order</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="icon" type="image/x-icon" href="assets/images/LOgo ideasssss.png">
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="doodle doodle-1"></div>
+  <div class="doodle doodle-2"></div>
+  <div class="doodle doodle-3"></div>
+  <div class="container">
+   <nav>
+    <div class="logo" id="site-title">
+     <a href="index.html">Viberance</a>
+    </div>
+    <ul class="nav-links">
+     <li><a href="index.html" class="nav-link">home</a></li>
+     <li><a href="about.html" class="nav-link">about</a></li>
+     <li><a href="quiz.html" class="nav-link">quiz</a></li>
+     <li><a href="library.html" class="nav-link">library</a></li>
+     <li><a href="case.html" class="nav-link">the case</a></li>
+     <li><a href="order.html" class="nav-link active">order</a></li>
+     <li><a href="contact.html" class="nav-link">contact</a></li>
+    </ul>
+   </nav>
+
+   <main class="page-content">
+    <h2 class="page-title" id="order-title">let's create something amazing</h2>
+    <form class="order-form" id="order-form">
+     <div class="form-group">
+      <label for="name">what should i call you?</label>
+      <input type="text" id="name" name="name" required placeholder="your name">
+     </div>
+     <div class="form-group">
+      <label for="email">email (so i can contact u?)</label>
+      <input type="email" id="email" name="email" required placeholder="your@email.com">
+     </div>
+     <div class="form-group">
+      <label for="style">what's your vibe? (or did the quiz help you figure it out?)</label>
+      <select id="style" name="style" required>
+       <option value="">choose your aesthetic...</option>
+       <option value="minimalist">clean &amp; minimalist</option>
+       <option value="dreamy">soft &amp; dreamy</option>
+       <option value="bold">bold &amp; energetic</option>
+       <option value="nature">earthy &amp; natural</option>
+       <option value="cosmic">cosmic &amp; mysterious</option>
+       <option value="vintage">vintage &amp; nostalgic</option>
+       <option value="abstract">abstract &amp; artistic</option>
+       <option value="cozy">warm &amp; cozy</option>
+      </select>
+     </div>
+     <div class="form-group">
+      <label for="device">which device is this wallpaper for??</label>
+        <select id="device" name="device" required>
+         <option value="">choose your device...</option>
+         <option value="iphone">iphone</option>
+         <option value="android">android</option>
+         <option value="desktop">desktop</option>
+         <option value="tablet">tablet</option>
+        </select>
+     </div>
+     <div class="form-group">
+      <label for="colors">colors that make your heart happy</label>
+      <input type="text" id="colors" name="colors" placeholder="sunset orange, forest green, midnight blue...">
+     </div>
+     <div class="form-group">
+      <label for="mood">what mood do you want to feel when you see this?</label>
+      <input type="text" id="mood" name="mood" placeholder="inspired, calm, motivated, dreamy...">
+     </div>
+     <div class="form-group">
+      <label for="message">tell me more! what makes you YOU?</label>
+      <textarea id="message" name="message" rows="4" placeholder="anything that might inspire your wallpaper - your hobbies, dreams, favorite lyrics, random thoughts..."></textarea>
+     </div>
+     <div class="form-group">
+      <label for="priority">how quickly do u need this??</label>
+        <select id="priority" name="priority" required>
+         <option value="">choose a timeline...</option>
+         <option value="standard">standard (1-2 weeks)</option>
+         <option value="rush">rush (3-5 days)</option>
+        <option value="emergency">emergency (24-48 hours)</option>
+        </select>
+        </div>
+     <div class="form-group">
+      <label for="clue">finally... have you found any clues in the mystery yet? (if so, spill the tea!)</label>
+      <textarea id="clue" name="clue" rows="2" placeholder="i'm all ears 👂"></textarea>
+        </div>
+     <button type="submit" class="submit-btn" id="submit-btn">
+      <span id="submit-text">start my custom wallpaper</span>
+      <span id="submit-loading" class="loading" style="display: none;"></span>
+     </button>
+
+    </form>
+   </main>
+  </div>
+
+  <div class="hidden-clue" id="hidden-clue">
+   psst... something's here
+  </div>
+  <script src="scripts/script.js"></script>
+ </body>
+</html>

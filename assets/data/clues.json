@@ -1,0 +1,86 @@
+{
+  "characters": {
+    "kaia": {
+      "name": "Kaia Silva",
+      "role": "The Missing",
+      "vibe": "Pastels with hidden glitches",
+      "status": "Missing",
+      "bio": "Seemed sweet and innocent, but was hiding a complex past. Her art contained coded messages."
+    },
+    "amrita": {
+      "name": "Amrita",
+      "role": "The Heart", 
+      "vibe": "Warm, sunny, artsy",
+      "status": "Searching",
+      "bio": "Genuinely devastated by Kaia's disappearance. Believes the best in everyone, sometimes too trusting."
+    },
+    "theo": {
+      "name": "Theo",
+      "role": "The Scout",
+      "vibe": "Energetic, pop-art",
+      "status": "Investigating", 
+      "bio": "Youngest but observant. Always sharing snacks and digital notes. Found strange emojis in shared documents."
+    },
+    "rhea": {
+      "name": "Rhea",
+      "role": "The Architect",
+      "vibe": "Elegant, minimalist", 
+      "status": "Analyzing",
+      "bio": "Smart and methodical. Notices patterns others miss. Kaia borrowed a book from her that contained a cipher."
+    },
+    "nico": {
+      "name": "Nico",
+      "role": "The Observer",
+      "vibe": "Muted, dark academia",
+      "status": "Watching",
+      "bio": "Quiet but incredibly perceptive. His sketches contain reflections others didn't notice."
+    },
+    "akari": {
+      "name": "Akari", 
+      "role": "The Confidant",
+      "vibe": "Friendly, retro, 70s",
+      "status": "Helping?",
+      "bio": "Head of school newspaper. Knows everyone's secrets. Almost too helpful with the investigation..."
+    }
+  },
+  
+  "clues": {
+    "emoji_cipher": {
+      "id": "emoji_cipher",
+      "title": "Theo's Emoji Document",
+      "character": "theo",
+      "content": "Found in shared science notes: 🗝️👁️🎨📱💡... could be a cipher?",
+      "solution": "AMRITA KNOWS",
+      "type": "cipher"
+    },
+    "book_cipher": {
+      "id": "book_cipher", 
+      "title": "Rhea's Borrowed Book",
+      "character": "rhea",
+      "content": "Vintage novel 'The Identity Thief' has dots under letters on pages 42, 15, 23, 8...",
+      "solution": "ART ROOM LOCKER",
+      "type": "book_cipher"
+    },
+    "portrait_reflection": {
+      "id": "portrait_reflection",
+      "title": "Nico's Portrait",
+      "character": "nico", 
+      "content": "Sketch of Kaia shows street sign reflection: 'Maple & 5th' - that's near Akari's house, not Kaia's.",
+      "solution": "AKARI_LAST_SEEN",
+      "type": "visual"
+    }
+  },
+  
+  "red_herrings": {
+    "fake_note": {
+      "planted_by": "akari",
+      "content": "Kaia seemed really stressed about her family finding her. She told me she might need to disappear.",
+      "intent": "Make Kaia look paranoid"
+    },
+    "misleading_poem": {
+      "planted_by": "akari", 
+      "content": "Found in Kaia's locker: 'I wear a mask with a smile for hours at a time' - she felt like she was pretending?",
+      "intent": "Suggest Kaia was unstable"
+    }
+  }
+}

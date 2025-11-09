@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viberance • the case</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/LOgo ideasssss.png">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo" id="site-title">
+        <a href="index.html">Viberance</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">home</a></li>
+        <li><a href="about.html" class="nav-link">about</a></li>
+        <li><a href="quiz.html" class="nav-link">quiz</a></li>
+        <li><a href="library.html" class="nav-link">library</a></li>
+        <li><a href="case.html" class="nav-link active">the case</a></li>
+        <li><a href="order.html" class="nav-link">order</a></li>
+        <li><a href="contact.html" class="nav-link">contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="page-content">
+      <h2 class="page-title">the secret keeper's lie</h2>
+      
+      <div class="case-intro">
+        <div class="case-header">
+          <h3><strong>MISSING: Kaia Johnson</strong></h3>
+          <p class="case-date">Last seen: February 14, 2025</p>
+        </div>
+        
+        <div class="case-summary">
+          <p>When Kaia vanished, her friends uncovered a trail of clues pointing to a dangerous secret from her past. But as they get closer to the truth, they realize the person they trusted most—Akari, the empathetic confidant who knows everyone's secrets—is deliberately leading them astray.</p>
+          <p class="case-warning">⚠️ <strong>Warning:</strong> Some clues may be intentionally misleading. Trust your instincts.</p>
+        </div>
+      </div>
+
+      <div class="characters-grid">
+        <div class="character-card character-kaia" data-character="kaia">
+          <div class="mugshot-frame">
+            <img src="assets/images/characters/kaia.png" alt="Kaia" class="character-img" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="character-img placeholder" style="display: none;">👧</div>
+          </div>
+          <h4>Kaia</h4>
+          <p>Hawaiian • Missing • Was investigating something big</p>
+          <button class="character-btn" onclick="showCharacterModal('kaia')">Learn More</button>
+        </div>
+        
+        <div class="character-card character-akari" data-character="akari">
+          <div class="mugshot-frame">
+            <img src="assets/images/characters/akari.png" alt="Akari" class="character-img" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="character-img placeholder" style="display: none;">📰</div>
+          </div>
+          <h4>Akari</h4>
+          <p>Japanese • Newspaper Head • Knows everyone's secrets</p>
+          <button class="character-btn" onclick="showCharacterModal('akari')">Learn More</button>
+        </div>
+        
+        <div class="character-card character-amrita" data-character="amrita">
+          <div class="mugshot-frame">
+            <img src="assets/images/characters/amrita.png" alt="Amrita" class="character-img" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="character-img placeholder" style="display: none;">🎨</div>
+          </div>
+          <h4>Amrita</h4>
+          <p>Indian • Artist • Heartbroken but determined</p>
+          <button class="character-btn" onclick="showCharacterModal('amrita')">Learn More</button>
+        </div>
+        
+        <div class="character-card character-theo" data-character="theo">
+          <div class="mugshot-frame">
+            <img src="assets/images/characters/theo.png" alt="Theo" class="character-img" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="character-img placeholder" style="display: none;">🍪</div>
+          </div>
+          <h4>Theo</h4>
+          <p>French • Snack Provider • Observant in his own way</p>
+          <button class="character-btn" onclick="showCharacterModal('theo')">Learn More</button>
+        </div>
+        
+        <div class="character-card character-rhea" data-character="rhea">
+          <div class="mugshot-frame">
+            <img src="assets/images/characters/rhea.png" alt="Rhea" class="character-img" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="character-img placeholder" style="display: none;">💎</div>
+          </div>
+          <h4>Rhea</h4>
+          <p>Greek • Quiet Genius • Sees what others miss</p>
+          <button class="character-btn" onclick="showCharacterModal('rhea')">Learn More</button>
+        </div>
+        
+        <div class="character-card character-nico" data-character="nico">
+          <div class="mugshot-frame">
+            <img src="assets/images/characters/nico.png" alt="Nico" class="character-img" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="character-img placeholder" style="display: none;">😴</div>
+          </div>
+          <h4>Nico</h4>
+          <p>Japanese • Observer • Knows more than he shows</p>
+          <button class="character-btn" onclick="showCharacterModal('nico')">Learn More</button>
+        </div>
+      </div>
+
+      <div class="clues-section">
+        <div class="clues-container">
+          <div class="clue-item">
+            <h4>📝 Kaia's Last Note</h4>
+            <p>"If anything happens to me, look for the red books. She's not who she says she is. The numbers don't lie."</p>
+            <span class="clue-source">Found hidden in Kaia's math textbook</span>
+          </div>
+          <div class="clue-item">
+            <h4>📱 Text Message</h4>
+            <p>Kaia to Amrita: "Meet me at the library after school. I found something about the newspaper budget that doesn't add up. Don't tell anyone."</p>
+            <span class="clue-source">Recovered from Amrita's phone</span>
+          </div>
+          <div class="clue-item">
+            <h4>🔍 Suspicious Behavior</h4>
+            <p>Theo: "I saw Akari and Kaia arguing near the lockers. Akari looked... different. Really angry. I've never seen her like that before."</p>
+            <span class="clue-source">Theo's witness statement</span>
+          </div>
+          <div class="clue-item">
+            <h4>📊 Financial Records</h4>
+            <p>Rhea: "The newspaper financial reports from last semester are missing pages 14-17. Those would cover the special project funds."</p>
+            <span class="clue-source">Rhea's analysis</span>
+          </div>
+          <div class="clue-item">
+            <h4>🎨 Amrita's Diary</h4>
+            <p>"Kaia said she found something big. She was scared but also excited. Said it could 'change everything.' Why won't Akari let us see the full budget?"</p>
+            <span class="clue-source">Amrita's journal entry, Feb 13</span>
+          </div>
+          <div class="clue-item">
+            <h4>✏️ Nico's Sketchbook</h4>
+            <p>Drawing shows Akari watching Kaia from across the courtyard. Caption: "She watches everyone. But she watches Kaia differently."</p>
+            <span class="clue-source">Nico's sketchbook</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="theories-section">
+        <div class="theories-grid">
+          <div class="theory-card">
+            <h4>💰 Embezzlement Theory</h4>
+            <p>Akari was misusing newspaper funds, Kaia discovered it, and Akari made her disappear to protect herself.</p>
+            <div class="theory-confidence">
+              <span class="confidence-label">Confidence: 85%</span>
+              <div class="confidence-bar">
+                <div class="confidence-fill" style="width: 85%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="theory-card">
+            <h4>🤫 Blackmail Theory</h4>
+            <p>Akari was using her knowledge of secrets to control people, and Kaia found evidence of this system.</p>
+            <div class="theory-confidence">
+              <span class="confidence-label">Confidence: 70%</span>
+              <div class="confidence-bar">
+                <div class="confidence-fill" style="width: 70%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="theory-card">
+            <h4>🏃‍♀️ Runaway Theory</h4>
+            <p>Kaia discovered something that scared her so much she decided to disappear on her own.</p>
+            <div class="theory-confidence">
+              <span class="confidence-label">Confidence: 40%</span>
+              <div class="confidence-bar">
+                <div class="confidence-fill" style="width: 40%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="investigation-tip">
+        <p>💡 <strong>Detective Tip:</strong> Look for red-colored books in the library section - they contain case evidence! Also, pay attention to Akari's behavior in the character profiles. The truth is hidden in plain sight.</p>
+      </div>
+      
+      <div class="case-actions">
+        <a href="library.html" class="cta-button">Search for Clues in Library</a>
+        <button class="cta-button secondary" onclick="showProgressModal()">Case Progress & Secrets</button>
+        <a href="order.html" class="cta-button">Place an Order</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Character Modal -->
+  <div class="character-modal" id="character-modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeCharacterModal()">×</button>
+      <div id="modal-character-content"></div>
+    </div>
+  </div>
+
+  <div class="hidden-clue" id="hidden-clue">
+    psst... something's here
+  </div>
+  <script src="scripts/script.js"></script>
+</body>
+</html>

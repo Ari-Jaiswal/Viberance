@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viberance • contact</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/LOgo ideasssss.png">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <style>
+    /* Additional styles for the enhanced contact page */
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .contact-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      border: 2px solid rgba(169, 209, 233, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      min-width: 250px;
+      max-width: 300px;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(169, 209, 233, 0.3);
+    }
+    
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #a9d1e9, #d15757);
+    }
+    
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .contact-card h3 {
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    
+    .contact-card p {
+      color: #4a5568;
+      margin-bottom: 1.5rem;
+    }
+    
+    .small-text {
+      font-size: 0.85rem;
+      color: #718096;
+      margin-top: 0.5rem;
+    }
+    
+    .faq-section {
+      margin: 3rem 0;
+    }
+    
+    .faq-section h3 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2d3748;
+      font-size: 1.5rem;
+    }
+    
+    .faq-item {
+      background: #cfe4f1;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      border: 2px solid rgba(169, 209, 233, 0.3);
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #2d3748;
+      transition: background 0.2s ease;
+    }
+    
+    .faq-question:hover {
+      background: rgba(169, 209, 233, 0.1);
+    }
+    
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      color: #4a5568;
+      line-height: 1.6;
+    }
+    
+    .faq-item.active .faq-answer {
+      padding: 0 1.5rem 1.5rem;
+      max-height: 200px;
+    }
+    
+    .faq-toggle {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+    }
+    
+    .contact-mystery {
+      background: rgba(209, 87, 87, 0.05);
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      margin-top: 3rem;
+      border: 2px dashed #d15757;
+    }
+    
+    .mystery-title {
+      color: #d15757;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    
+    .mystery-hint {
+      color: #4a5568;
+      margin-bottom: 1.5rem;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(169, 209, 233, 0.2);
+      border-radius: 25px;
+      text-decoration: none;
+      color: #2d3748;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    
+    .social-link:hover {
+      background: rgba(169, 209, 233, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .social-icon {
+      font-size: 1.2rem;
+    }
+    
+    @media (max-width: 900px) {
+      .contact-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .contact-card {
+        max-width: 400px;
+        width: 100%;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .social-links {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="doodle doodle-1"></div>
+  <div class="doodle doodle-2"></div>
+  <div class="doodle doodle-3"></div>
+  <div class="container">
+    <nav>
+      <div class="logo" id="site-title">
+        <a href="index.html">Viberance</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">home</a></li>
+        <li><a href="about.html" class="nav-link">about</a></li>
+        <li><a href="quiz.html" class="nav-link">quiz</a></li>
+        <li><a href="library.html" class="nav-link">library</a></li>
+        <li><a href="case.html" class="nav-link">the case</a></li>
+        <li><a href="order.html" class="nav-link">order</a></li>
+        <li><a href="contact.html" class="nav-link active">contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="page-content">
+      <h2 class="page-title" id="contact-title">let's chat!</h2>
+      
+      <div class="contact-content">
+        <!-- Interactive Contact Cards in a single row -->
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <h3>Email</h3>
+            <p>aryasjaiswal@gmail.com</p>
+            <button class="cta-button secondary" onclick="copyToClipboard('aryasjaiswal@gmail.com')">Copy Email</button>
+          </div>
+          
+          <div class="contact-card">
+            <div class="contact-icon">💬</div>
+            <h3>Discord</h3>
+            <p>ari.jaiswal</p>
+            <button class="cta-button secondary" onclick="copyToClipboard('ari.jaiswal')">Copy Username</button>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">⏱️</div>
+            <h3>Response Time</h3>
+            <p>Usually within 24 hours</p>
+            <p class="small-text">(unless I'm deep in a design rabbit hole)</p>
+          </div>
+        </div>
+        
+        <!-- Interactive FAQ Section -->
+        <div class="faq-section">
+          <h3>frequently asked questions</h3>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>how long does a custom wallpaper take?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>Usually 3-5 days, depending on complexity and how many revisions we need to get it perfect!</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>what if I don't like the first version?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>No worries! I include up to 3 revisions to make sure you absolutely love it.</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>what formats do you provide?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>I'll send you high-res files for phone, tablet, and desktop. Basically whatever screen you want to make beautiful!</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <span>can I request a wallpaper related to the mystery?</span>
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>Absolutely! I love creating mystery-themed wallpapers. You can request characters, clues, or even your own theories!</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mystery-themed contact section -->
+        <div class="contact-mystery">
+          <h3 class="mystery-title">🕵️‍♀️ Detective's Contact Network</h3>
+          <p class="mystery-hint">Need to share a clue or discuss theories about Kaia's disappearance? Here's how to reach me:</p>
+          
+          <div class="social-links">
+            <a href="https://pin.it/1p4BWIK4b" class="social-link" target="_blank">
+              <span class="social-icon">📌</span>
+              <span>Pinterest</span>
+            </a>
+            <a href="#" class="social-link" onclick="copyToClipboard('ari.jaiswal'); showNotification('Discord username copied! 🎮', 'success');">
+              <span class="social-icon">💬</span>
+              <span>Discord</span>
+            </a>
+          </div>
+          
+          <p class="small-text" style="margin-top: 1.5rem;">
+            PS: If you find any clues about Kaia, let me know immediately! 🔍
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="hidden-clue" id="hidden-clue">
+    psst... something's here
+  </div>
+  
+  <script>
+    // FAQ toggle functionality
+    function toggleFAQ(element) {
+      const faqItem = element.parentElement;
+      faqItem.classList.toggle('active');
+    }
+    
+    // Copy to clipboard function
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(function() {
+        showNotification('Copied to clipboard! 📋', 'success');
+      }, function(err) {
+        console.error('Could not copy text: ', err);
+        showNotification('Failed to copy to clipboard', 'error');
+      });
+    }
+    
+    // Notification function (reusing from your main script)
+    function showNotification(message, type = "success") {
+      // This would use your existing notification system
+      // For now, we'll use a simple alert
+      alert(message);
+    }
+    
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set the first FAQ as active by default
+      const firstFaq = document.querySelector('.faq-item');
+      if (firstFaq) {
+        firstFaq.classList.add('active');
+      }
+    });
+  </script>
+  <script src="scripts/script.js"></script>
+</body>
+</html>
